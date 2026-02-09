@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question 💙</title>
+    <style>
+        :root {
+            --soft-blue: #e0f2ff;
+            --romantic-blue: #a3d8ff;
+            --deep-blue: #5ba4e5;
+            --white: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--soft-blue) 0%, var(--romantic-blue) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--deep-blue);
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 400px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        /* Cute Character Animation */
+        .character-container {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        button {
+            background-color: var(--white);
+            color: var(--deep-blue);
+            border: 2px solid var(--deep-blue);
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 200px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background-color: var(--deep-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Success Message Styling */
+        #confirmation {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            background: white;
+            border-radius: 50%;
+            animation: fly 1s Math.random() infinite;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <div class="character-container">
+            💙✨🧸
+        </div>
+        <h1 id="question-text">Will you be my Valentine?</h1>
+        
+        <div class="btn-group" id="buttons">
+            <button onclick="celebrate()">Yes</button>
+            <button onclick="celebrate()">Yes of course</button>
+        </div>
+
+        <div id="confirmation">
+            <div style="font-size: 60px; margin-bottom: 20px;">👩‍❤️‍👨</div>
+            <h1>And YES, I will always be your Valentine 💙</h1>
+        </div>
+    </div>
+
+    <script>
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✨';
+            sparkle.style.position = 'absolute';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.transition = 'all 1s ease-out';
+            
+            document.body.appendChild(sparkle);
+
+            const destinationX = x + (Math.random() - 0.5) * 200;
+            const destinationY = y - (Math.random() * 200);
+
+            setTimeout(() => {
+                sparkle.style.transform = `translate(${destinationX - x}px, ${destinationY - y}px) rotate(360deg)`;
+                sparkle.style.opacity = '0';
+            }, 10);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        }
+
+        function celebrate() {
+            // Hide question and buttons
+            document.getElementById('question-text').style.display = 'none';
+            document.getElementById('buttons').style.display = 'none';
+            document.querySelector('.character-container').style.display = 'none';
+
+            // Show confirmation
+            document.getElementById('confirmation').style.display = 'flex';
+
+            // Burst of sparkles
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createSparkle(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
